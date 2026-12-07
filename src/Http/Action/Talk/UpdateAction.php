@@ -131,19 +131,19 @@ final class UpdateAction
             'slides'      => $request->request->get('slides'),
             'other'       => $request->request->get('other'),
             'sponsor'     => $request->request->get('sponsor'),
-            'user_id'     => $request->request->get('user_id'),
         ];
 
         $form = $this->createTalkForm($requestData);
         $form->sanitize();
 
         if ($form->validateAll()) {
-            $sanitizedData = \array_merge($form->getCleanData(), [
-                'user_id' => $user->getId(),
-            ]);
+            $sanitizedData = $form->getCleanData();
 
             /** @var Model\Talk $talk */
             $talk = Model\Talk::find((int) $sanitizedData['id']);
+            if (!$talk || $talk->user_id !== $user->getId()) { // only the speaker can update their talk
+                return new HttpFoundation\RedirectResponse($this->urlGenerator->generate('dashboard'));
+            }
 
             if ($talk->update($sanitizedData)) {
                 $request->getSession()->set('flash', [
@@ -152,14 +152,9 @@ final class UpdateAction
                     'ext'   => 'Successfully saved talk.',
                 ]);
 
-                $this->sendSubmitEmail(
-                    $talk,
-                    $user->getLogin()
-                );
+                $this->sendSubmitEmail($talk, $user->getLogin());
 
-                $url = $this->urlGenerator->generate('dashboard');
-
-                return new HttpFoundation\RedirectResponse($url);
+                return new HttpFoundation\RedirectResponse($this->urlGenerator->generate('dashboard'));
             }
         }
 
