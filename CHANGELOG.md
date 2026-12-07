@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## 1.9.0 - 2026-12-07
+
+**NOTE:** This release still targets an EOL version of PHP. Minimum PHP version will increase to a supported version in a future release (likely 1.10.0).
+
+### Added
+
+- New `anonymized_reviews` configuration option hides speaker names from reviewers to help reduce bias during talk selection (disabled by default)
+- Rewritten Docker-based development environment, including a full `Dockerfile`, `docker-compose` setup, and configurable PHP/nginx configuration
+
+### Changed
+
+- Minimum supported PHP version is now 7.4
+- Composer 2 is now used on CI
+- Database credentials in the development and production configs now come from parameters instead of being hardcoded
+- Database migrations are now more database-agnostic
+- References to the discontinued OpenCFP Central removed from the README
+- Updated library dependencies
+- Tweaks to speaker package default content
+
+### Fixed
+
+- Sanitized talk and speaker descriptions rendered from Markdown
+- Fixed access control on speaker update endpoint
+- Various issues with the Docker-based development environment
+
 ## 1.8.0 - 2020-01-03
 
 ### Changed
